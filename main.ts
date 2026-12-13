@@ -69,7 +69,7 @@ function validatePosts(posts: string[]): void {
   }
 }
 
-function validateTexts(): void {
+function validateTexts(posts: string[]): void {
   let texts: string;
   try {
     texts = readFileSync(join(here, "POST_TEXTS.md"), "utf8");
@@ -82,11 +82,16 @@ function validateTexts(): void {
   if (!texts.includes("make.fun")) {
     fail('POST_TEXTS.md does not mention "make.fun"');
   }
+  for (const post of posts) {
+    if (!texts.includes(post)) {
+      fail(`POST_TEXTS.md does not list the post URL ${post}`);
+    }
+  }
 }
 
 const posts = loadPosts();
 validatePosts(posts);
-validateTexts();
+validateTexts(posts);
 
 console.log(
   `${SLUG}: floor post ${FLOOR_POST}; POSTS.json ok, ${posts.length} post(s) listed`,
